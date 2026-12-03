@@ -12,7 +12,7 @@ A selfbot on the user's **alt Discord account** calls and DMs their **main accou
 on the Mac:
 - the alt's login;
 - the voice (Reverb TTS on MLX, or macOS `say`);
-- speech recognition (Whisper on MLX);
+- speech recognition (Parakeet v3 on MLX, Whisper as fallback);
 - end-of-turn detection (Silero VAD and Smart Turn).
 
 Nothing goes to any service except Discord. A background daemon holds the Discord connection. The
