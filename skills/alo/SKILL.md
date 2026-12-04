@@ -35,6 +35,7 @@ Never ask for, print or commit the token: it lives in `~/.config/alo/config.json
 | `alo send "TEXT" [--file PATH]…` | Sends a DM, split if over 2000 characters. | `SENT` |
 | `alo send --voice "TEXT"` | Sends TEXT as a Discord voice message, spoken in the call voice. For short messages. | `SENT` |
 | `alo ask "TEXT" [--timeout 540]` | Sends a DM and waits for the reply. | `SENT` then `USER (HH:MM): …`, or `NO_REPLY` |
+| `alo ask --confirm "QUESTION"` | Yes/no question with ✅ and ❌ already on it; the user clicks one. | `CONFIRMED`, `DECLINED` or `ANSWERED_IN_TEXT`, then the `ask` lines; or `NO_REPLY` |
 | `alo react ID EMOJI [--to <friend>] [--remove]` | Reacts to a message with a unicode emoji. ID is the number after `#` in an events/inbox line, or `last` for the other person's latest message. | `REACTED` / `REACTION_REMOVED` |
 | `alo replies --to <friend>` | Read-only. A friend's DMs sent after the alt's last message to them, never older history. | `CALLEE <name> (HH:MM): …`, or `NO_REPLY …` (exit 4) |
 | `alo wait [--timeout 540]` | Waits for the next DM. Returns unread ones at once. | `USER (HH:MM): …` or `NO_REPLY` |
@@ -99,8 +100,14 @@ More on DMs:
 - Reactions come in as lines too: `USER (21:50) #5120: [reacted 👍 to your message #4821: "…"]`.
   - Only the emoji comes from them; the quoted text is the message they reacted to.
   - The `#4821` inside the brackets is that message. The line's own `#5120` isn't a message, so use the inner number with `--reply` or `react`.
-  - A reaction from the user ends an `ask` or `wait`, like a message. A 👍 on the question you just asked can be the answer. Before anything destructive or irreversible, still get a yes in words.
+  - A reaction from the user ends an `ask` or `wait`, like a message. A 👍 on the question you just asked can be the answer. For yes/no questions, use `ask --confirm` instead.
   - Removed reactions aren't reported, and reactions made while the daemon is stopped are missed.
+- For a yes/no question, prefer `alo ask --confirm "Can I deploy the site now?"` over a plain `ask`. The question goes out with ✅ and ❌ already on it, and the user clicks one.
+  - Only ✅ or ❌ on that question, or a message from the user, ends it. Their other reactions don't.
+  - The first line is `CONFIRMED` (✅), `DECLINED` (❌) or `ANSWERED_IN_TEXT`, then the usual `SENT` and `USER …` lines. If they did more than one thing, the last one sets the first line, so read all the lines. With no answer in time it prints `SENT` then `NO_REPLY` (exit 4).
+  - When it ends, the alt takes its own ✅ and ❌ off, so only the user's choice stays on the message.
+  - For the user only, not with `--to`.
+  - A ✅ approves exactly what the question said, nothing more. For anything destructive or irreversible, it's enough only if the question named that exact action.
 - Images are saved so you can look at them with Read: `[image saved to …]` or `[GIF preview saved to …]` (Tenor/Giphy).
   - From friends, only images are saved, never other files.
   - Images are deleted after 15 minutes.
