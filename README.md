@@ -9,6 +9,7 @@ Personal collection of reusable skills, agents and mods for coding assistants. E
 | [editable-diagrams](skills/editable-diagrams/SKILL.md) | Generate or use a visual reference, rebuild it as named HTML/SVG artwork, inspect the render, and refine through conversation. |
 | [tv-control](skills/tv-control/SKILL.md) | Claude Code: control a Samsung Tizen TV on your network (keys, exact volume, apps, power) and look at its screen through screenshots. Needs [samsung-tv-remote](https://github.com/getuliobr/samsung-tv-remote). |
 | [tv-youtube](skills/tv-youtube/SKILL.md) | Claude Code: search YouTube and play the chosen video or song on the TV, the same way a phone casts. Needs [samsung-tv-remote](https://github.com/getuliobr/samsung-tv-remote). |
+| [alô](skills/alo/SKILL.md) | Claude Code: call you on Discord and talk by voice, or DM you and wait for the reply, while you're away from the terminal. Needs [alô](https://github.com/getuliobr/alo). |
 
 ## Agents
 
@@ -91,6 +92,40 @@ tira um print da TV e me diz o que está passando
 
 The TV calls need local network access, so Claude Code runs them outside its sandbox; you will be asked to
 approve them unless your permissions allow it.
+
+## Use alô
+
+`alô` is a Claude Code skill. It drives the `alo` CLI from
+[getuliobr/alo](https://github.com/getuliobr/alo), so set that up first. Setup takes:
+- a Mac with Apple Silicon;
+- `uv sync` and a one-time model download;
+- a second Discord account (an alt) that is friends with your main account;
+- `alo setup` to store the alt's token.
+
+The skill looks for the clone at `$ALO_DIR`, defaulting to `~/Documents/alo`.
+
+```bash
+mkdir -p ~/.claude/skills
+cp -R skills/alo ~/.claude/skills/
+```
+
+The alô repository also ships the skill at its root. Symlinking the clone as `~/.claude/skills/alo` works
+too; install only one of the two. Then ask in plain language:
+
+```text
+me liga quando terminar os testes
+```
+
+```text
+call me if the deploy fails, otherwise DM me the summary
+```
+
+```text
+fica lendo minhas mensagens no discord enquanto eu tô fora
+```
+
+Calls go out through a selfbot on the alt, which breaks Discord's Terms of Service. The ban risk sits on the
+alt. Voice, speech recognition and turn detection all run locally; nothing but Discord is contacted.
 
 ## Use editable-diagrams
 
