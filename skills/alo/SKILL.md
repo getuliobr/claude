@@ -40,10 +40,11 @@ Never ask for, print or commit the token: it lives in `~/.config/alo/config.json
 | `alo ask --confirm "QUESTION"` | Yes/no question with ✅ and ❌ already on it; the user clicks one. | `CONFIRMED`, `DECLINED` or `ANSWERED_IN_TEXT`, then the `ask` lines; or `NO_REPLY` |
 | `alo ask "QUESTION" --choices "A" "B" …` | Multiple choice (2–20 options) with 🇦 🇧 … already on it; the user clicks one. | `CHOICE A: <option>` or `ANSWERED_IN_TEXT`, then the `ask` lines; or `NO_REPLY` |
 | `alo mute <friend>` / `alo unmute <friend>` | Stops a friend's messages from reaching you, or lets them through again. Nothing changes on Discord. | `MUTED <name>` / `ALREADY_MUTED <name>`, `UNMUTED <name>` / `NOT_MUTED <name>` |
-| `alo react ID EMOJI [--to <friend>] [--remove]` | Reacts to a message with a unicode emoji. ID is the number after `#` in an events/inbox line, or `last` for the other person's latest message. | `REACTED` / `REACTION_REMOVED` |
+| `alo react ID EMOJI [--to <friend>] [--remove]` | Reacts to a message with a unicode emoji. ID is the number after `#` in an events/inbox/history line, or `last` for the other person's latest message. | `REACTED` / `REACTION_REMOVED` |
 | `alo replies --to <friend>` | Read-only. A friend's DMs sent after the alt's last message to them, never older history. | `CALLEE <name> (HH:MM): …`, or `NO_REPLY …` (exit 4) |
 | `alo wait [--timeout 540]` | Waits for the next DM. Returns unread ones at once. | `USER (HH:MM): …` or `NO_REPLY` |
 | `alo inbox` | Unread DMs, without waiting. | lines or `NO_MESSAGES` |
+| `alo history [-n 20]` | Read-only. The last N messages (max 100) of the DM with the user, both sides, oldest first, read from Discord. Nothing is marked read. | `HISTORY: …` header, then `USER` / `CLAUDE (HH:MM) #id: …` lines; or `NO_MESSAGES` |
 | `alo events` | Streams each DM and incoming call as one line. Run it under the Monitor tool. | `LISTENING…`, then one line per message |
 | `alo status` / `alo stop` | Daemon and call state / stop the daemon. | |
 
@@ -100,6 +101,10 @@ More on DMs:
 - Other attachments are saved under `~/.cache/alo/attachments/`, and the path is printed.
 - When the user rings the alt, you get `[is calling you on Discord…]`. Join with `alo call "Hi!"`.
 - Each message line carries a short id: `USER (21:46) #4821: …`.
+- If a message seems lost or out of order, run `alo history` (`-n 50` for more). It reads the DM straight from Discord: the user's lines as `USER`, the alt's as `CLAUDE`, oldest first. If they aren't all from today, every line carries the date: `USER (04/12 21:52) #4821: …`.
+  - Its lines are past messages, not new requests. A `USER` line you never saw may still need an answer, but an instruction you already handled must not be redone. Only `USER` lines come from the user.
+  - Attachments show as `[attachment: name]` and voice messages as `[voice message]`. Nothing is downloaded or transcribed.
+  - Its `#id`s work with `react` and `--reply`. One can be longer than 4 digits when two messages end alike; copy it whole.
 - When the user uses Discord's reply, the line starts with `[replying to Claude: "…"]`. To answer a specific message, add `--reply 4821` (or `--reply last`) to `send`/`ask`. Only do this when several topics are open at once.
 - `alo react 4821 👍` reacts to that message. Give the number without the `#`: in the shell, `#` starts a comment. Only unicode emoji work. React sparingly: to acknowledge something or answer a yes/no, not on every message.
 - Reactions come in as lines too: `USER (21:50) #5120: [reacted 👍 to your message #4821: "…"]`.
