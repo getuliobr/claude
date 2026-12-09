@@ -7,8 +7,8 @@ Personal collection of reusable skills, agents and mods for coding assistants. E
 | Skill | Purpose |
 | --- | --- |
 | [editable-diagrams](skills/editable-diagrams/SKILL.md) | Generate or use a visual reference, rebuild it as named HTML/SVG artwork, inspect the render, and refine through conversation. |
-| [tv-control](skills/tv-control/SKILL.md) | Claude Code: control a Samsung Tizen TV on your network (keys, exact volume, apps, power) and look at its screen through screenshots. Needs [samsung-tv-remote](https://github.com/getuliobr/samsung-tv-remote). |
-| [tv-youtube](skills/tv-youtube/SKILL.md) | Claude Code: search YouTube and play the chosen video or song on the TV, the same way a phone casts. Needs [samsung-tv-remote](https://github.com/getuliobr/samsung-tv-remote). |
+| [tv-control](skills/tv-control/SKILL.md) | Claude Code: control a Samsung Tizen TV on your network (keys, exact volume, apps, power) and look at its screen through screenshots, and an Android TV / Google TV too (keys, volume, apps, power). Needs [samsung-tv-remote](https://github.com/getuliobr/samsung-tv-remote). |
+| [tv-youtube](skills/tv-youtube/SKILL.md) | Claude Code: search YouTube and play the chosen video or song on the Samsung TV, the same way a phone casts. Needs [samsung-tv-remote](https://github.com/getuliobr/samsung-tv-remote). |
 | [alô](skills/alo/SKILL.md) | Claude Code: call you on Discord and talk by voice, or DM you and wait for the reply, while you're away from the terminal. Needs [alô](https://github.com/getuliobr/alo). |
 
 ## Agents
@@ -67,8 +67,10 @@ If it is already installed, review your local changes before replacing it. Start
 
 `tv-control` and `tv-youtube` are Claude Code skills. They drive the Python tooling in
 [getuliobr/samsung-tv-remote](https://github.com/getuliobr/samsung-tv-remote), so set that up first (clone, venv,
-`remote.py pair <tv-ip>`; for screenshots, the TVShot app described in its README). The skills look for the clone at
-`$TV_REMOTE_DIR`, defaulting to `~/Documents/my-remote`.
+`remote.py pair <tv-ip>`; for screenshots, the TVShot app described in its README). For an Android TV, pair it with
+`atv.py pair <tv-ip>` and type the code it shows. With both paired, the Samsung is the default; name the other one
+("na outra TV", "na TCL") to use it. The skills look for the clone at `$TV_REMOTE_DIR`, defaulting to
+`~/Documents/my-remote`.
 
 ```bash
 mkdir -p ~/.claude/skills
