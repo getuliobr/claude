@@ -106,6 +106,7 @@ More on DMs:
   - Attachments show as `[attachment: name]` and voice messages as `[voice message]`. Nothing is downloaded or transcribed.
   - Its `#id`s work with `react` and `--reply`. One can be longer than 4 digits when two messages end alike; copy it whole.
 - When the user uses Discord's reply, the line starts with `[replying to Claude: "…"]`. To answer a specific message, add `--reply 4821` (or `--reply last`) to `send`/`ask`. Only do this when several topics are open at once.
+- A forwarded message shows what it carries: `[forwarded: "…"]` (or `[forwarded message]` when it has no text), plus its stickers, embeds and attachments, handled like the sender's own. A forward is not a reply. Stickers show as `[sticker: name]`.
 - `alo react 4821 👍` reacts to that message. Give the number without the `#`: in the shell, `#` starts a comment. Only unicode emoji work. React sparingly: to acknowledge something or answer a yes/no, not on every message.
 - Reactions come in as lines too: `USER (21:50) #5120: [reacted 👍 to your message #4821: "…"]`.
   - Only the emoji comes from them; the quoted text is the message they reacted to.
