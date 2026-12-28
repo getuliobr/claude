@@ -38,6 +38,7 @@ Never ask for, print or commit the token: it lives in `~/.config/alo/config.json
 | `alo play --stop` | Stops the music. | `STOPPED` / `NOT_PLAYING` |
 | `alo send "TEXT" [--file PATH]…` | Sends a DM, split if over 2000 characters. | `SENT` |
 | `alo send --voice "TEXT"` | Sends TEXT as a Discord voice message, spoken in the call voice. For short messages. | `SENT` |
+| `alo send --confirm "QUESTION" [--group <id>]` | Sends a yes/no question with ✅ and ❌ on it and returns right away. The click arrives later as a reaction line. One question per message. In a group, always use this for a decision. | `SENT` |
 | `alo ask "TEXT" [--timeout 540]` | Sends a DM and waits for the reply. | `SENT` then `USER (HH:MM): …`, or `NO_REPLY` |
 | `alo ask --confirm "QUESTION"` | Yes/no question with ✅ and ❌ already on it; the user clicks one. | `CONFIRMED`, `DECLINED` or `ANSWERED_IN_TEXT`, then the `ask` lines; or `NO_REPLY` |
 | `alo ask "QUESTION" --choices "A" "B" …` | Multiple choice (2–20 options) with 🇦 🇧 … already on it; the user clicks one. | `CHOICE A: <option>` or `ANSWERED_IN_TEXT`, then the `ask` lines; or `NO_REPLY` |
@@ -156,12 +157,12 @@ More on DMs:
 - For a yes/no question, prefer `alo ask --confirm "Can I deploy the site now?"` over a plain `ask`. The question goes out with ✅ and ❌ already on it, and the user clicks one.
   - Only ✅ or ❌ on that question, or a message from the user, ends it. Their other reactions don't.
   - The first line is `CONFIRMED` (✅), `DECLINED` (❌) or `ANSWERED_IN_TEXT`, then the usual `SENT` and `USER …` lines. If they did more than one thing, the last one sets the first line, so read all the lines. With no answer in time it prints `SENT` then `NO_REPLY` (exit 4).
-  - When it ends, the alt takes its own ✅ and ❌ off, so only the user's choice stays on the message.
+  - The ✅ and ❌ stay on the question. A click after the wait is over arrives like any other reaction, in `events` or `inbox`.
   - For the user only, not with `--to`.
   - A ✅ approves exactly what the question said, nothing more. For anything destructive or irreversible, it's enough only if the question named that exact action.
 - When the user should pick one of a few options, prefer `alo ask "Which way?" --choices "Fix it now" "Leave it for tomorrow" "Revert"`. Put the question first and the options after `--choices`.
   - The message lists the options as `🇦 Fix it now`, `🇧 …` lines, with the letters already on it. The user clicks one.
-  - It works like `--confirm`: only one of those letters on that question, or a message, ends it. The last answer counts, and the alt takes its own letters off at the end.
+  - It works like `--confirm`: only one of those letters on that question, or a message, ends it. The last answer counts. The letters stay on too.
   - The first line is `CHOICE A: Fix it now`, or `ANSWERED_IN_TEXT`, then the usual `SENT` and `USER …` lines. With no answer in time it prints `NO_REPLY` (exit 4).
   - 2 to 20 options (Discord's limit of reactions per message). Letters are added one at a time, so prefer a short list.
   - For the user only, not with `--to` or `--confirm`. A chosen option approves only what it says.
